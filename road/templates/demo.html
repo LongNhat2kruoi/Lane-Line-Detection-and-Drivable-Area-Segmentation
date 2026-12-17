@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaneScope · Phân tích làn đường</title>
+<link rel="stylesheet" href="/static/demo.css">
+<header><div class="wrap bar"><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 29 11 3M29 29 21 3M16 30v-9m0-4v-6m0-3V3"/></svg>LaneScope</strong><span class="tech">U-Net &nbsp; / &nbsp; {{ model }} &nbsp; <b>● {{ device }}</b></span></div></header>
+<main class="wrap">
+<div class="bar title"><div><h1>Phân tích làn đường</h1><p>Chọn ảnh mẫu hoặc mở tệp từ máy của bạn.</p></div>
+<button id="upload"><span>↑</span> Mở ảnh hoặc video</button>
+<input hidden id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.avi,.mov"></div>
+<div class="layout">
+<section>
+<div id="stage">
+<div id="compare" hidden>
+<img id="result" alt="Kết quả phân đoạn"><img id="original" alt="Ảnh gốc">
+<div id="line"><span>‹ ›</span></div>
+<small>Ảnh gốc</small><small class="right">Dự đoán</small>
+<input type="range" id="slider" min="0" max="100" value="34" aria-label="So sánh ảnh gốc và kết quả">
+</div>
+<video id="video" controls hidden></video>
+<div id="status" role="status">Chọn tệp để bắt đầu</div>
+</div>
+<div class="legend"><span>Vùng đường</span><span>Vạch làn</span><span>Đường cong ước lượng</span></div>
+</section>
+<aside>
+<h2>Kết quả phân tích</h2>
+<div id="metrics">
+<div>Diện tích đường trên ảnh <strong id="coverage">—</strong></div>
+<div>Bán kính cong <strong id="radius">—</strong></div>
+<div>Độ lệch ngang <strong id="offset">—</strong></div>
+</div>
+<p id="note"></p>
+<a id="save" hidden download>Tải kết quả ↓</a>
+</aside>
+</div>
+<h2>Ảnh mẫu <em>BDD100K</em></h2>
+<div class="samples">
+{% for key, label in samples.items() %}
+<button data-key="{{ key }}"><img src="/sample/{{ key }}" alt="">{{ label }}</button>
+{% endfor %}
+</div>
+<footer>Xử lý cục bộ · JPG, PNG, WebP, MP4, MOV, AVI dưới 100 MB · Các số đo chỉ mang tính tham khảo.</footer>
+</main>
+<script src="/static/demo.js"></script>
+</html>
